@@ -12,8 +12,8 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v6.3.3
         with:
           audience: sts.amazonaws.com
-          aws-region: eu-north-1
-          role-to-assume: arn:aws:iam::606008290227:role/S3_Full_Access_GitHub_OIDC
+          aws-region: us-east-1
+          role-to-assume: arn:aws:iam::606008290227:role/s3
       - name: listing s3 buckets
         run: |
           aws s3 ls
