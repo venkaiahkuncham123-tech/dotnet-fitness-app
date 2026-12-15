@@ -1,6 +1,11 @@
 name: dotnet_compile_and_build
 on:
   workflow_dispatch:
+  workflow_run: 
+    workflows:
+      -  creation of new bucket
+    types: 
+      - completed
 env:
   REGISTRY_NAME: venkaiahk
   IMAGE_TAG: ${{ github.sha }}
@@ -10,6 +15,7 @@ env:
       
 jobs:
   git_clone:
+    if: ${{ github.event.workflow_run.check_suite_url == 'success' }}
     runs-on: ubuntu-latest
     strategy:
       matrix:
