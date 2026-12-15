@@ -72,9 +72,9 @@ jobs:
           vuln-type: 'os,library'
           severity: 'CRITICAL,HIGH'
           output: 'image.html'
-       - name: pusing image to docker registry
-         run: |
-           docker push $REGISTRY_NAME/$REPO_NAME:$IMAGE_TAG
+      - name: pusing image to docker registry
+        run: |
+          docker push $REGISTRY_NAME/$REPO_NAME:$IMAGE_TAG
       
       
           
