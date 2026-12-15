@@ -65,7 +65,7 @@ jobs:
       - name: trivy image scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:  
-          image-ref: '$REGISTRY_NAME/$REPO_NAME:$IMAGE_TAG'
+          image-ref: '${{ env.REGISTRY_NAME }}/${{ env.REPO_NAME }}:${{ env.IMAGE_TAG }}'
           format: 'table'
           exit-code: '1'
           ignore-unfixed: true
