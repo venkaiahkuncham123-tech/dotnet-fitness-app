@@ -1,6 +1,9 @@
 name: creation of new bucket
 on:
   workflow_dispatch:
+permissions: 
+  contents: read
+  id-token: write
 jobs:
   s3_bucket_creation:
     runs-on: ubuntu-latest
