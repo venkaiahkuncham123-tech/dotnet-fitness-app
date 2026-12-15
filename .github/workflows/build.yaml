@@ -17,13 +17,6 @@ jobs:
     steps:
       - name: git_clone
         uses: actions/checkout@v7
-      - name: changing directory
-        run: |
-          ls -l && \
-          cd FitnessTracker.Api
-      - name: checking current directory
-        run: |
-          pwd
       - name: dotnet_installation
         uses: actions/setup-dotnet@v6
         with:
@@ -32,6 +25,7 @@ jobs:
         run: |
           dotnet --version
       - name: compilation
+        working-directory: ./FitnessTracker.Api
         run: |
           dotnet restore
       - name: trivy dependency check
@@ -44,6 +38,7 @@ jobs:
       - name: upload artifact
         uses: actions/upload-artifact@v4
       - name: dotnet build
+        working-directory: ./FitnessTracker.Api
         run: |
           dotnet dotnet build 
       - name: upload artifact
