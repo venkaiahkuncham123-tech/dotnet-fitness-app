@@ -17,6 +17,12 @@ jobs:
     steps:
       - name: git_clone
         uses: actions/checkout@v7
+      - name: changing directory
+        run: |
+          cd ./FitnessTracker.Api
+      - name: checking current directory
+        run: |
+          pwd
       - name: dotnet_installation
         uses: actions/setup-dotnet@v4
         with:
