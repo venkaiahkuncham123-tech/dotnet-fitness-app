@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        dotnet-version: [ 8 , 9 , 10]  
+        dotnet-version: [ 8.0 , 9.0 , 10.0]  
     steps:
       - name: git_clone
         uses: actions/checkout@v7
@@ -24,7 +24,7 @@ jobs:
         run: |
           pwd
       - name: dotnet_installation
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: ${{ matrix.dotnet-version}}
       - name: dotnet version check
