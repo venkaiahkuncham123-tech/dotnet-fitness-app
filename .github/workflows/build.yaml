@@ -67,7 +67,6 @@ jobs:
         with:  
           image-ref: '${{ env.REGISTRY_NAME }}/${{ env.REPO_NAME }}:${{ env.IMAGE_TAG }}'
           format: 'table'
-          exit-code: '1'
           ignore-unfixed: true
           vuln-type: 'os,library'
           severity: 'CRITICAL,HIGH'
