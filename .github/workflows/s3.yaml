@@ -1,0 +1,25 @@
+name: creation of new bucket
+on:
+  workflow_dispatch:
+jobs:
+  s3_bucket_creation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: github OIDC authentication
+        uses: aws-actions/configure-aws-credentials@v6.3.3
+        with:
+          audience: sts.amazonaws.com
+          aws-region: eu-north-1
+          role-to-assume: arn:aws:iam::606008290227:role/S3_Full_Access_GitHub_OIDC
+      - name: listing s3 buckets
+        run: |
+          aws s3 ls
+      - name: creating s3 bucket
+        run: |
+          aws s3api create-bucket \
+          --bucket github-oidc-demo-12162026 \
+          --region eu-north-1 \
+          --create-bucket-configuration LocationConstraint=eu-north-1
+      - name: listing buckets in the region
+        run: |
+          aws s3 ls
