@@ -37,12 +37,15 @@ jobs:
           format: 'table'
       - name: upload artifact
         uses: actions/upload-artifact@v4
+        with:
+          name: cve-report.html
+          path: ./report.html
       - name: dotnet build
         working-directory: ./FitnessTracker.Api
         run: |
           dotnet dotnet build 
       - name: upload artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7  
         with:
           name: dotnet-build
           path: ./public
