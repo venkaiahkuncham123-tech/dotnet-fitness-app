@@ -19,7 +19,8 @@ jobs:
         uses: actions/checkout@v7
       - name: changing directory
         run: |
-          cd ./FitnessTracker.Api
+          ls -l && \
+          cd FitnessTracker.Api
       - name: checking current directory
         run: |
           pwd
