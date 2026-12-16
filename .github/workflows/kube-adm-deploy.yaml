@@ -1,0 +1,59 @@
+name: deploying resources into kubeadm cluster
+on:
+  workflow_dispatch: 
+jobs:
+  git_clone:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: cloning repo
+        uses: actions/checkout@v7
+  deploying_resources: 
+    runs-on: ububuntu-latest
+    needs: git_clone
+    steps:
+      - name: cloning repo
+        uses: actions/checkout@v7
+      - name: Install Kubectl
+        uses: azure/setup-kubectl@v5
+        with:
+          version: latest
+
+      - name: Configure Kubernetes Authentication
+        shell: bash
+        env:
+          K8S_SERVER: ${{ secrets.K8S_SERVER }}
+          K8S_TOKEN: ${{ secrets.K8S_TOKEN }}
+          K8S_CA_CERT: ${{ secrets.K8S_CA_CERT }}
+        run: |
+          mkdir -p "$HOME/.kube"
+          chmod 700 "$HOME/.kube"
+
+          export KUBECONFIG="$HOME/.kube/config"
+
+          printf '%s' "$K8S_CA_CERT" | base64 --decode > "$RUNNER_TEMP/ca.crt"
+
+          kubectl config set-cluster kubeadm-cluster \
+            --server="$K8S_SERVER" \
+            --certificate-authority="$RUNNER_TEMP/ca.crt" \
+            --embed-certs=true
+
+          kubectl config set-credentials github-sa \
+            --token="$K8S_TOKEN"
+
+          kubectl config set-context github-context \
+            --cluster=kubeadm-cluster \
+            --user=github-sa \
+            --namespace=github-oidc
+
+          kubectl config use-context github-context
+
+          chmod 600 "$KUBECONFIG"
+
+      - name: Deploy Kubernetes Resources
+        working-directory: k8s
+        run: |
+          kubectl apply -f resources.yaml
+      - name: Verify Deployment
+        run: |
+          kubectl get all -n github-oidc
+        
