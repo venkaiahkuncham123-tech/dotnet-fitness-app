@@ -10,6 +10,7 @@ permissions:
   contents: read
 jobs:
   aws_authentication_oidc:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-22.04
     steps:
       - name: aws authentication
