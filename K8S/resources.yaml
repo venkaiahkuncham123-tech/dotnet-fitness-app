@@ -35,35 +35,40 @@ spec:
     metadata:
       labels:
         app: mysql
-      spec:
-        containers:
-          - name: mysql
-            image: mysql:latest
-            ports:
-              - containerPort: 3306
-            env:
-              - name: MYSQL_USER
-                valueFrom:
-                  secretKeyRef:
-                    name: db-secret
-                    key: DB_USER
-              - name: MYSQL_ROOT_PASSWORD
-                valueFrom:
-                  secretKeyRef:
-                    name: db-secret
-                    key: DB_PASSWORD
-               - name: MYSQL_DATABASE
-                 valueFrom:
-                   configMapKeyRef:
-                     name: db-config
-                     key: DB_NAME
-            volumeMounts:
-              - name: host-volume
-                mountPath: /host_mount
-        volumes:
-          - name: host-volume
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:latest
+          ports:
+            - containerPort: 3306
+          env:
+            - name: MYSQL_USER
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: DB_USER
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: DB_PASSWORD
+            - name: MYSQL_DATABASE
+              valueFrom:
+                configMapKeyRef:
+                  name: db-config
+                  key: DB_NAME
+            - name: MYSQL_PASSWORD
+              secretKeyRef:
+                name: db-secret
+                key: DB_PASSWORD
+          volumeMounts:
+            - name: host-volume
+              mountPath: /host_mount
+      volumes:
+        - name: host-volume
             hostPath:
-                path: ./gihub-oidc
+              path: /home/ubuntu/github-oidc
+        
 ---
 apiVersion: v1
 kind: Service
@@ -96,12 +101,12 @@ spec:
     metadata:
       labels:
         app: nginx
-      spec:
-        containers:
-          - name: nginx-container
-            image: nginx
-            ports:
-              - containerPort: 80
+    spec:
+      containers:
+        - name: nginx-container
+          image: nginx
+          ports:
+            - containerPort: 80
 ---
 apiVersion: v1
 kind: Service
@@ -109,7 +114,7 @@ metadata:
   name: nginx-svc
   namespace: github-oidc
 spec:
-  type:NodePort
+  type: NodePort
   selector:
     app: nginx
   ports:
