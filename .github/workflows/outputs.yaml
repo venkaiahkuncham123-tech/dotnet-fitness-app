@@ -1,0 +1,43 @@
+name: practicing outputs lab
+on:
+  workflow_dispatch: 
+    inputs:
+      branch_name:
+        description: Enter Branch Name
+        type: string
+        required: true
+      imgae_tag:
+        description: Enter Image Tag
+        type: string  
+        required: true
+jobs:
+  test_job:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: environment name
+        run: |
+          echo "branch=${{ inputs.branch_name}} >> $GITHUB_OUTPUT"
+  image_job:
+    runs-on: ububuntu-22.04
+    needs: test_job
+    steps:
+      - name: image version
+        run: |
+          echo "img_version=${{ inputs.imgae_tag }} >> $GITHUB_OUTPUT"
+  image_and_test_job:
+    runs-on: ubuntu-22.04
+    needs: 
+      - image_job
+      - test_job
+    steps:
+      - name: printing branch and image version
+        run: |
+          echo "Branch Name is: ${{ needs.test_job.outputs.branch }} and tag is ${{ needs.image_job.outputs.img_version }}"
+  conditional_execution:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-22.04
+    steps:     
+      - name: printing output
+        run: |
+          echo "Event name is ${{ github.event_name }}"
+  
