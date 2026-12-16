@@ -1,0 +1,27 @@
+name: delete_s3_bucket
+on:
+  workflow_run:
+    workflows:
+      - creation of new bucket
+    types: 
+      - completed
+permissions: 
+  id-token: write
+  contents: read
+jobs:
+  aws_authentication_oidc:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: aws authentication
+        uses: aws-actions/configure-aws-credentials@v6.3.3
+        with:
+          region: eu-north-1
+          role-to-assume: arn:aws:iam::606008290227:role/github_oidc
+      - name: checking aws connection
+        run: aws sts get-caller-identity
+      - name: displaying buckets
+        id: bucket
+        run: s3_name=aws s3 ls >> $GITHUB_OUTPUT
+      - name: removing bukcets
+        run: |
+          aws s3 rb s3:${{ steps.bucket.outputs.s3_name }} --force
