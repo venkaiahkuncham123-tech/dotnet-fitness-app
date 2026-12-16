@@ -20,7 +20,7 @@ stringData:
 ---
 apiVersion: apps/v1
 kind: StatefulSet
-metdata:
+metadata:
   name: github-sts
   namespace: github-oidc
 spec:
@@ -58,16 +58,17 @@ spec:
                   name: db-config
                   key: DB_NAME
             - name: MYSQL_PASSWORD
-              secretKeyRef:
-                name: db-secret
-                key: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: DB_PASSWORD
           volumeMounts:
             - name: host-volume
-              mountPath: /host_mount
+              mountPath: /var/lib/mysql
       volumes:
         - name: host-volume
-            hostPath:
-              path: /home/ubuntu/github-oidc
+          hostPath:
+            path: /home/ubuntu/github-oidc
         
 ---
 apiVersion: v1
