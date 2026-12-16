@@ -8,7 +8,7 @@ jobs:
       - name: cloning repo
         uses: actions/checkout@v7
   deploying_resources: 
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     needs: git_clone
     steps:
       - name: cloning repo
