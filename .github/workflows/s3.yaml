@@ -18,12 +18,4 @@ jobs:
       - name: listing s3 buckets
         run: |
           aws s3 ls
-      - name: creating s3 bucket
-        run: |
-          aws s3api create-bucket \
-          --bucket github-oidc-demo-12162026 \
-          --region eu-north-1 \
-          --create-bucket-configuration LocationConstraint=eu-north-1
-      - name: listing buckets in the region
-        run: |
-          aws s3 ls
+
