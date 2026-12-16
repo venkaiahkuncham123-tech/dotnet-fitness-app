@@ -50,7 +50,7 @@ jobs:
           chmod 600 "$KUBECONFIG"
 
       - name: Deploy Kubernetes Resources
-        working-directory: K8S
+        working-directory: ./K8S
         run: |
           kubectl apply -f resources.yaml
       - name: Verify Deployment
