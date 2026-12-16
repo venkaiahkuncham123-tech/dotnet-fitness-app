@@ -1,18 +1,20 @@
 name: creation of new bucket
 on:
   workflow_dispatch:
+permissions: 
+  contents: read
+  id-token: write
 jobs:
   s3_bucket_creation:
     runs-on: ubuntu-latest
-    permissions: 
-      contents: read
-      id-token: write
     steps:
       - name: github OIDC authentication
         uses: aws-actions/configure-aws-credentials@v6.3.3
         with:
           aws-region: eu-north-1
           role-to-assume: arn:aws:iam::606008290227:role/github_oidc
+      - name: checking aws connection
+        run: aws sts get-caller-identity
       - name: listing s3 buckets
         run: |
           aws s3 ls
