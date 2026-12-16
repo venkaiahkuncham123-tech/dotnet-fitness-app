@@ -25,7 +25,7 @@ jobs:
         id: bucket
         run: |
           s3_name=$(aws s3 ls | awk '{print $3}')
-          echo s3-name=$s3_name >> "$GITHUB_OUTPUT"
+          echo "s3_name=$s3_name" >> "$GITHUB_OUTPUT"
       - name: removing bukcets
         run: |
           aws s3 rb s3://${{ steps.bucket.outputs.s3_name }} --force
