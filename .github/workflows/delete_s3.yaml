@@ -1,5 +1,6 @@
 name: delete_s3_bucket
 on:
+  workflow_dispatch: 
   workflow_run:
     workflows:
       - creation of new bucket
@@ -22,7 +23,7 @@ jobs:
         run: aws sts get-caller-identity
       - name: displaying buckets
         id: bucket
-        run: s3_name=aws s3 ls >> $GITHUB_OUTPUT
+        run: echo "s3_name=$(aws s3 ls) >> $GITHUB_OUTPUT"
       - name: removing bukcets
         run: |
           aws s3 rb s3:${{ steps.bucket.outputs.s3_name }} --force
