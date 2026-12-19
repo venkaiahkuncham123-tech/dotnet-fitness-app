@@ -17,6 +17,7 @@ spec:
     spec:
       containers:
         - image: venkaiahk/nginx:latest
+          name: nginx
           ports:
             - containerPort: 80
           imagePullPolicy: Always
