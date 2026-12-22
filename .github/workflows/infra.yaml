@@ -38,18 +38,19 @@ jobs:
       - name: executing plan
         working-directory: ./terraform
         run: |
-          ls -al
           terraform plan
       - name: creating resources
         working-directory: ./terraform
-        run: terraform apply --auto-approve
+        run: |
+          terraform apply --auto-approve
+          ls -al
       - name: uploading .tfstate file
         uses: actions/upload-artifact@v4
         with:
           name: terraform.tfstate
           path: ./terraform.tfstate
       - name: download terraform.tfstate
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: terraform.tfstate
       - name: destroying resources
