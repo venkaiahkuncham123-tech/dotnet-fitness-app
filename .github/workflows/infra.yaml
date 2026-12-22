@@ -33,6 +33,10 @@ jobs:
         working-directory: ./terraform
         run: terraform init
       - name: validating terraform code
+        working-directory: ./terraform
         run: terraform validate
       - name: executing plan
+        working-directory: ./terraform
         run: terraform plan
+      - name: creating resources
+        run: terraform apply --auto-approve
