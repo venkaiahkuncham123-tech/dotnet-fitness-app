@@ -1,5 +1,5 @@
 data "aws_vpc" "vpc" {
-    filter {
+    filter {   
         name = "tag: Name"
         values = ["my-vpc-ap-southeast-1"]
     }
