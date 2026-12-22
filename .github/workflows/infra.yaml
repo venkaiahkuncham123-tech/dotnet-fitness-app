@@ -4,7 +4,7 @@ on:
     branches:
       - main
     paths:
-      - 'terraform/**'
+      - 'terraform/outputs.tf'
   workflow_dispatch:
 jobs:
   git_clone:
@@ -32,3 +32,9 @@ jobs:
       - name: terraform iniialization
         working-directory: ./terraform
         run: terraform init
+      - name: validating terraform code
+        working-directory: ./terraform
+        run: terraform validate
+      - name: executing plan
+        working-directory: ./terraform
+        run: terraform plan
