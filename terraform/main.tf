@@ -27,7 +27,7 @@ resource "aws_internet_gateway" "igw" {
 resource "aws_subnet" "public_subnet" {
     vpc_id = aws_vpc.test_vpc.id
     cidr_block = cidrsubnet(var.vpc_cidr , 8 ,1)
-    availability_zone = data.aws_availability_zones.az[0]
+    availability_zone = data.aws_availability_zones.az.names[0]
     map_public_ip_on_launch = true
     tags = {
         Name = "github-vpc-pub-subnet"
@@ -36,7 +36,7 @@ resource "aws_subnet" "public_subnet" {
 resource "aws_subnet" "pvt_subnet" {
     vpc_id = aws_vpc.test_vpc.id
     cidr_block = cidrsubnet(var.vpc_cidr, 8 ,2)
-    availability_zone = data.aws_availability_zones.az[1]
+    availability_zone = data.aws_availability_zones.az.names[1]
     tags ={
         Name = "github-vpc-private-subnet"
     }
