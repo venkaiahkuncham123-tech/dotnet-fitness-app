@@ -1,9 +1,10 @@
-data "aws_vpc" "vpc" {
+/* data "aws_vpc" "vpc" {
     filter {   
         name = "tag: Name"
         values = ["my-vpc-ap-southeast-1"]
     }
 }
+*/
 data "aws_availability_zones" "az"{
     state = "available"
 
