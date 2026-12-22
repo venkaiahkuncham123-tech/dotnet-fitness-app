@@ -16,6 +16,6 @@ output "pub_subnet_cidr" {
 output "private_subnet_cidr" {
     value = aws_subnet.pvt_subnet.cidr_block  
 }
-output "existing_vpc" {
+/* output "existing_vpc" {
   value = data.aws_vpc.vpc.id
-  }
+  }  */
