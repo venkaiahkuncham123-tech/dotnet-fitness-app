@@ -38,6 +38,4 @@ jobs:
       - name: executing plan
         working-directory: ./terraform
         run: terraform plan
-      - name: creating resources
-        working-directory: ./terraform
-        run: terraform apply --auto-approve
+      
