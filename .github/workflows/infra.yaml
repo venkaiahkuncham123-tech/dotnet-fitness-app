@@ -37,5 +37,10 @@ jobs:
         run: terraform validate
       - name: executing plan
         working-directory: ./terraform
-        run: terraform plan
+        run: |
+          ls -al
+          terraform plan
+      - name: destroying resources
+        working-directory: ./terraform
+        run: terraform destroy --auto-approve
       
