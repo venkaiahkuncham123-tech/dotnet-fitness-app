@@ -20,3 +20,6 @@ output "private_subnet_cidr" {
 /* output "existing_vpc" {
   value = data.aws_vpc.vpc.id
   }  */
+
+
+
