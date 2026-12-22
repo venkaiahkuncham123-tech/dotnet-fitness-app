@@ -1,7 +1,7 @@
 output "vpc_id" {
     value = aws_vpc.test_vpc.owner_id 
 }
-output "vpc_region" {
+output "vpc_region" { 
     value = aws_vpc.test_vpc.region   
     
 }
