@@ -43,10 +43,8 @@ jobs:
         working-directory: ./terraform
         run: |
           terraform apply --auto-approve
-          ls -al
           pwd
           find "$PWD" -type f -name "terraform.tfstate"
-
       - name: uploading .tfstate file
         uses: actions/upload-artifact@v4
         with:
