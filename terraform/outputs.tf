@@ -2,7 +2,7 @@ output "vpc_id" {
     value = aws_vpc.test_vpc.owner_id 
 }
 output "vpc_region" {
-    value = aws_vpc.test_vpc.region
+    value = aws_vpc.test_vpc.region   
 }
 output "pub_subnet_id" {
     value = aws_subnet.public_subnet.id     
