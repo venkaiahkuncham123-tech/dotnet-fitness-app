@@ -6,7 +6,7 @@ output "vpc_region" {
     value = aws_vpc.test_vpc.region
 }
 output "pub_subnet_id" {
-    value = aws_subnet.public_subnet.id 
+    value = aws_subnet.public_subnet.id    
   
 }
 output "private_subnet" {
